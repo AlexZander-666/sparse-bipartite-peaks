@@ -1,0 +1,12 @@
+name = "SparsePeaks"
+version = "1.0.0"
+defaultTargets = ["Peaks"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "Peaks"
+roots = ["Asym", "Bridge", "CF", "Center", "Combine", "Coordinates", "Edge", "Finite", "Input", "Join", "Kernel", "MarkBridge", "MarkMoments", "Model", "Moments", "Normal", "OrthBase", "Orthog", "Peaks", "Positive", "Projection", "Rank", "Remainder", "Shared", "Shore", "Triangle", "Variance"]

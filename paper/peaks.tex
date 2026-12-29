@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[margin=27mm,a4paper]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Monochromatic peaks in sparse random bipartite graphs},pdfauthor={Bowen Zuo and Xiaojuan Luo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\setlength{\parskip}{3pt}
+\allowdisplaybreaks[1]
+\addtolength{\skip\footins}{7pt}
+\title{Monochromatic peaks in sparse random\\ bipartite graphs}
+\author{Bowen Zuo\thanks{East China University of Science and Technology. Email: \texttt{blackwhitez246@gmail.com}.}
+\and Xiaojuan Luo\thanks{Corresponding author. East China University of Science and Technology. Email: \texttt{luoxj@ecust.edu.cn}.}}
+\date{29 December 2026}
+\begin{document}
+\makeatletter
+{\let\@fnsymbol\@arabic\maketitle}
+\makeatother
+\vspace{-9pt}
+\begin{abstract}
+In a labelled graph, a peak has no neighbour of its initial colour with a higher label.
+For a bipartite random graph with fixed side sizes in positive limiting proportions,
+we determine the leading variance of the number of peaks and prove a central
+limit theorem as the edge probability tends to zero and the mean degree diverges.
+The first projection of the conditional mean has bounded mean-square remainder
+uniformly in the edge probability. Its contribution to the leading variance
+vanishes precisely at equal limiting proportions. The conditional edge
+fluctuations then account for the entire leading term.
+\end{abstract}
+\section{The question and the result}
+The reduction of de Panafieu, Mathieu, Potop-Butucaru and Tixeuil
+\cite[Lemma 1]{source} expresses the number of colour changes under their
+central scheduler as the number of vertices minus the number of peaks.
+For the bipartite model, their Propositions 8, 9 and 15 give the mean,
+a conditional product law, a fixed-density limit and a finite second factorial
+moment. They ask about the vanishing-density regime in Sections 5.4 and 6.
+We treat its diverging-degree range.
+
+Let $A,B$ have deterministic sizes $a,b\ge1$, and put $n=a+b$.
+Include each cross pair independently with probability $p\in(0,1)$.
+There are no other edges. Assign independent uniform colours in $[k]$
+and a uniform bijection of the vertices to $[n]$. The colours, bijection
+and graph are mutually independent. Let $S$ count vertices having no
+higher-labelled neighbour of their colour, including isolated vertices.
+
+\begin{theorem}
+Fix an integer $k\ge1$. Along every sequence with $n\to\infty$,
+$a/n\to\lambda\in(0,1)$, $p\to0$ and $np\to\infty$, put
+\[
+ r=\frac{\lambda}{1-\lambda},\qquad
+ d=r+r^{-1}-2=\frac{(2\lambda-1)^2}{\lambda(1-\lambda)}.
+\]
+Then $\Var(S)>0$ in every row, and
+\[
+ \boxed{\displaystyle
+ p\,\operatorname{Var}(S)\ \longrightarrow\
+ V(k,\lambda)=\frac{k}{2}\bigl(d^2+6d+2\bigr),\qquad
+ \frac{S-\mathbb E S}{\sqrt{\operatorname{Var}(S)}}\ \Rightarrow\ N(0,1).}
+\]
+\end{theorem}
+
+\section{The two sources of randomness}
+Give each vertex an independent uniform time in $[0,1]$, independent of
+edges and colours. Earlier times receive larger labels. Ties have probability
+zero and symmetry makes all orders equiprobable. Write
+\[
+ X_i=(T_i,C_i)\quad(i\in A),\qquad Y_j=(U_j,D_j)\quad(j\in B)
+\]
+for the time-colour pairs and condition on $\mathcal F=\sigma(X,Y)$.
+Assign each possible edge to its lower-labelled endpoint. If $h_v$ counts
+earlier vertices of the same colour on the opposite side, then $v$ is a
+peak exactly when its $h_v$ qualifying edges are absent. The edge sets are
+disjoint, so the indicators are conditionally independent, with success
+probabilities $(1-p)^{h_v}$. This is the grouping of \cite[Proposition 9]{source}.
+
+On these same inputs put
+\[
+ M_\theta=\sum_v(1-\theta)^{h_v},\qquad 0<\theta<1,\qquad
+ M=M_p=\mathbb E(S\mid\mathcal F).
+\]
+The sum of conditional Bernoulli variances is
+\[
+ Q=\operatorname{Var}(S\mid\mathcal F)=M_p-M_{p_*},\qquad
+ p_*=2p-p^2. \tag{1}
+\]
+In particular, a given cross pair has matching colours with probability $1/k$.
+On this event the later endpoint has strictly positive conditional variance.
+Thus $\Var(S)\ge\E Q>0$.
+
+\subsection{Projecting the conditional mean}
+For now fix $\theta$. Define
+\[
+ \delta=\theta/k,\qquad
+ g_m(t)=(1-\delta t)^m,\qquad
+ \mu_m=\int_0^1g_m(t)\,dt
+       =\frac{1-(1-\delta)^{m+1}}{\delta(m+1)},\qquad G_m=g_m-\mu_m .
+\]
+For a prospective vertex $x$ on side $A$ set
+\[
+ L((t,c),(u,e))=1-\theta\mathbf{1}_{\{u<t,\ e=c\}},\qquad
+ F(x;Y)=\prod_{j\in B} L(x,Y_j).
+\]
+Write $M_A=\sum_{i\in A}F(X_i;Y)$ and define $M_B$ by exchanging sides,
+so $M_\theta=M_A+M_B$. For fixed $X_i=(t,c)$ the expected product is $g_b(t)$.
+Hence
+\[
+ \mathbb E M_\theta=a\mu_b+b\mu_a,\qquad
+ \mathbb E S=\left.(a\mu_b+b\mu_a)\right|_{\theta=p}. \tag{2}
+\]
+For a square-integrable statistic $Z$ of the independent vertex inputs
+$\xi_v$, its first projection is the sum of $\E(Z\mid\xi_v)-\E Z$.
+The summands are orthogonal. The residual after subtracting the mean and
+projection has conditional mean zero given each input.
+
+For $M_A$ the term associated with $X_i$ is $G_b(T_i)$. Fix $Y_j=(s,e)$.
+The other factors average to $(1-\delta t)^{b-1}$, and averaging the colour
+of $x$ changes the specified factor to $1-\delta\mathbf1_{\{s<t\}}$.
+The centred effect per vertex on side $A$ is therefore
+\[
+ -\delta\int_0^1(\mathbf{1}_{\{s<t\}}-t)(1-\delta t)^{b-1}\,dt
+ =-\frac{G_b(s)}{b}.
+\]
+Indeed $\delta\int_s^1 (1-\delta t)^{b-1}dt=(g_b(s)-g_b(1))/b$,
+and subtracting its average in $s$ gives the identity with the indicated sign.
+Thus the two projections are
+\[
+ P_A=\sum_{i\in A}G_b(T_i)-\frac{a}{b}\sum_{j\in B}G_b(U_j),\qquad
+ P_B=\sum_{j\in B}G_a(U_j)-\frac{b}{a}\sum_{i\in A}G_a(T_i).
+\]
+Combining terms on the \emph{same} input, put $r_n=a/b$ and
+$f_n=G_b-r_n^{-1}G_a$. Then
+\[
+ \Pi_\theta=P_A+P_B
+ =\sum_{i\in A} f_n(T_i)-r_n\sum_{j\in B}f_n(U_j). \tag{3}
+\]
+\section{A uniform bound for the remainder}
+\begin{lemma}
+For $a,b\ge1$, $0<\theta<1$ and $R_A=M_A-a\mu_b-P_A$,
+\[
+ \mathbb E R_A^2\le \frac{ak}{b+1}+\frac{2a^2 k^2}{(b+1)(b+2)}. \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+Let $H(Y)=\E_x F(x;Y)$ where $x=(t,c)$ is an independent input with the
+same law as $X_i$. Decompose
+\[
+ \begin{aligned}
+ R_A={}&\sum_{i\in A}\bigl[F(X_i;Y)-g_b(T_i)-H(Y)+\mu_b\bigr]\\
+      &+a\left[H(Y)-\mu_b+\frac1b\sum_{j\in B}G_b(U_j)\right].
+ \end{aligned} \tag{5}
+\]
+Conditionally on $Y$, the terms on the first line are independent and centred.
+They are orthogonal to the second line. Subtracting the conditional mean
+only reduces the second moment, so the first line contributes at most
+$a\,\E(F(x;Y)-g_b(t))^2$.
+
+For fixed $x$, a single factor has second moment
+$u=1-(2\theta-\theta^2)t/k$ and squared mean $v=(1-\delta t)^2$. Then
+\[
+ 0\le v\le u\le 1-\delta t,\qquad u-v=\theta^2(t/k)(1-t/k).
+\]
+The conditional variance of the product is $u^b-v^b$.
+Factor this difference of powers to obtain
+\[
+ \mathbb E(F(x;Y)-g_b(t))^2
+ \le \frac{b\theta^2}{k}\int_0^1 t(1-\delta t)^{b-1}dt
+ \le \frac{k}{b+1}. \tag{6}
+\]
+For the last inequality extend the upper limit to $1/\delta$,
+substitute $z=\delta t$ and use $\int_0^1 z(1-z)^{b-1}dz=1/[b(b+1)]$.
+
+To square $H$, take independent $x=(t,c),x'=(s,c')$ and use the
+\emph{same} opposite vertex $Y_1$ in both factors. Define
+\[
+ \begin{aligned}
+ V_0&=(1-\delta t)(1-\delta s),\\
+ W&=\mathbb E_{Y_1}[L(x,Y_1)L(x',Y_1)]=V_0+D,\\
+ D&=\theta^2\left(\frac{\mathbf{1}_{\{c=c'\}}\min(t,s)}{k}-\frac{ts}{k^2}\right).
+ \end{aligned}
+\]
+Independence across opposite vertices gives $\E H^2=\E_{x,x'}W^b$
+and $\mu_b^2=\E_{x,x'}V_0^b$. Also
+\[
+ \mathbb E(H\mid Y_1)=\mathbb E_x[L(x,Y_1)(1-\delta t)^{b-1}]
+ =\mu_b-G_b(U_1)/b.
+\]
+Squaring the middle integral and averaging over $Y_1$ gives
+$\E_{x,x'}WV_0^{b-1}$. Subtraction of $\mu_b^2$ leaves
+$\E_{x,x'}DV_0^{b-1}$ for the variance of a single projection term.
+Orthogonality of the $b$ terms shows that the bracket on the second
+line of (5) has second moment
+\[
+ \mathbb E_{x,x'}\bigl[W^b-V_0^b-bD V_0^{b-1}\bigr]. \tag{7}
+\]
+For $b=1$ this is zero. For $b\ge2$, each factor lies in $[0,1]$, and
+\[
+ 0\le W,V_0\le 1-\delta\max(t,s),\qquad
+ |D|\le\theta^2\min(t,s)/k.
+\]
+Here each of the two nonnegative terms defining $D/\theta^2$ is
+at most $\min(t,s)/k$. Apply Taylor's formula to $z^b$ about $V_0$
+with second derivative bounded on the segment to $W$. This works for
+either sign of $D$. Split the unit square along the diagonal and integrate
+$\int_0^s t^2dt=s^3/3$. This bounds (7) by
+\[
+ \binom b2\frac{\theta^4}{k^2}\,\frac23
+ \int_0^1s^3(1-\delta s)^{b-2}ds
+ \le \frac{2k^2}{(b+1)(b+2)}. \tag{8}
+\]
+Extending the integral to $1/\delta$ gives
+$6/[\delta^4(b-1)b(b+1)(b+2)]$ by three integrations by parts.
+Multiply (6) by $a$ and (8) by $a^2$ to finish.
+\end{proof}
+
+Exchange the sides for $R_B$ and write
+$R_\theta=R_A+R_B=M_\theta-\E M_\theta-\Pi_\theta$.
+The inequality $(u+v)^2\le2u^2+2v^2$ and projection orthogonality give
+\[
+ \mathbb E R_\theta^2=O(1),\qquad
+ \operatorname{Var}M_\theta=\operatorname{Var}\Pi_\theta+\mathbb E R_\theta^2. \tag{9}
+\]
+The bound depends only on $k$ and eventual bounds on the side ratio and its
+reciprocal. In particular $\E R_p^2=o(1/p)$, without any independence
+assumption on the two remainders.
+
+\section{Variance on the sparse scale}
+Take $\theta=p$ or $p_*$. If $m/n\to c>0$, then
+\[
+ n\theta\mu_m
+ =\frac{kn}{m+1}\bigl(1-(1-\delta)^{m+1}\bigr)\longrightarrow \frac{k}{c},\qquad
+ (1-\delta)^{m+1}\le e^{-(m+1)\theta/k}.
+ \tag{10}
+\]
+Indeed $n\theta\ge np\to\infty$. Choose $\eta>0$ so that eventually
+$a,b\ge\eta n$. For $m\ge\eta n$ and $L,\epsilon\ge0$,
+\[
+ \begin{aligned}
+ pn\!\int_0^{\min(1,\epsilon/(np))}g_m(t)dt&\le\epsilon,\\
+ pn\!\int_{\min(1,L/(np))}^1g_m(t)dt&\le(k/\eta)e^{-\eta L/k}.
+ \end{aligned}
+\]
+Use $g_m(t)\le1$ for the first bound, and integrate
+$e^{-m\theta t/k}$ for the second (the integral vanishes if $L\ge np$).
+The same bounds apply to $g_i g_j=g_{i+j}$ when $i+j\ge\eta n$.
+Also $pn\mu_m^2=O(1/(np))$ in this range. No logarithmic growth
+condition on $np$ is needed.
+
+\paragraph{Edge fluctuations.}
+Since $\int_0^1G_m^2\le\mu_{2m}\le k/[\theta(2m+1)]$, (3) and (9)
+give $\Var M_\theta=O(1/\theta)$. Thus
+\[
+ \operatorname{Var}(pQ)
+ \le 2p^2\bigl(\operatorname{Var}M_p+\operatorname{Var}M_{p_*}\bigr)=O(p).
+ \tag{11}
+\]
+Equations (2) and (10) imply $\theta\,\E M_\theta\to k(r+r^{-1})$.
+Use (1) and $p/p_*\to1/2$ to conclude
+\[
+ pQ\xrightarrow{L^2} V_E=\frac{k}{2}(r+r^{-1})=\frac{k}{2}(d+2). \tag{12}
+\]
+
+\paragraph{Time and colour fluctuations.}
+Take $\theta=p$. The terms in (3) are centred and independent.
+As $a+b r_n^2=nr_n$, we have
+\[
+ \begin{aligned}
+ p\operatorname{Var}(\Pi_p)
+ &=pnr_n \int_0^1\left(G_b(t)-r_n^{-1}G_a(t)\right)^2dt\\
+ &=pnr_n\left[
+ \mu_{2b}-2r_n^{-1}\mu_n+r_n^{-2}\mu_{2a}
+ -(\mu_b-r_n^{-1}\mu_a)^2\right].
+ \end{aligned} \tag{13}
+\]
+By (10) and the bound on the squared means, the limit equals
+\[
+ \begin{aligned}
+ V_I
+ &=k\left(\frac{r}{2(1-\lambda)}-2+\frac{1}{2r\lambda}\right)\\
+ &=\frac{k}{2}\left(r^2+r+r^{-1}+r^{-2}-4\right)
+ =\frac{k}{2}d(d+5).
+ \end{aligned} \tag{14}
+\]
+The law of total variance and (9) now give
+\[
+ \operatorname{Var}(S)=\mathbb E Q+\operatorname{Var}(\Pi_p)+\mathbb E R_p^2. \tag{15}
+\]
+After multiplication by $p$ the three terms tend to $V_E,V_I,0$.
+Their sum is $V(k,\lambda)$, with $V_E\ge k$.
+\section{Normal fluctuations}
+For independent centred real variables $Z_j$ in a finite row with
+$|Z_j|\le C$, put $v_j=\E Z_j^2$. Uniformly for $|z|\le L_0$,
+\[
+ \left|\mathbb E e^{iz\sqrt p\sum_j Z_j}
+ -e^{-z^2p\sum_j v_j/2}\right|
+ \le K_{L_0,C} p^{3/2}\sum_j v_j . \tag{16}
+\]
+Compare each factor to $1-z^2pv_j/2$. Taylor's formula on the imaginary axis
+bounds the characteristic-function error by $|z|^3p^{3/2}Cv_j/6$,
+since $\E|Z_j|^3\le Cv_j$. For the exponential the error is at most
+$z^4p^2v_j^2/8$ by $0\le e^{-x}-1+x\le x^2/2$ for $x\ge0$.
+Use $v_j\le C^2$ and $p\le1$. Both products have factors of modulus at
+most one, so replacing them one at a time proves (16). The argument
+applies under each conditional law as well.
+
+Given $\mathcal F$, apply (16) to the peak indicators minus their conditional
+means. Take $C=1$ and $\sum_jv_j=Q$. Retain the $\mathcal F$-measurable
+factor $e^{iz\sqrt p(M-\E S)}$ of modulus one and average. The error
+is at most $K_{L_0,1}p^{3/2}\E Q=O_{L_0}(\sqrt p)$. From (11),
+\[
+ \mathbb E\left|e^{-z^2pQ/2}-e^{-z^2p\mathbb E Q/2}\right|
+ \le \frac{L_0^2}{2}\sqrt{\operatorname{Var}(pQ)}=O_{L_0}(\sqrt p).
+\]
+It follows that
+\[
+ \mathbb E e^{iz\sqrt p(S-\mathbb E S)}
+ =e^{-z^2p\mathbb E Q/2}\,
+   \mathbb E e^{iz\sqrt p(M-\mathbb E S)}+O_{L_0}(\sqrt p). \tag{17}
+\]
+This step requires no unconditional independence between the edge
+fluctuations and the conditional mean.
+
+Replacing $M-\E S$ by $\Pi_p$ costs at most
+$L_0\sqrt p\,(\E R_p^2)^{1/2}=O_{L_0}(\sqrt p)$ by (9).
+Since $|G_m|\le1$ and $r_n,r_n^{-1}$ are eventually bounded,
+the independent terms of (3) are uniformly bounded, with total
+variance $O(1/p)$. A second application of (16) gives
+\[
+ \mathbb E e^{iz\sqrt p(S-\mathbb E S)}
+ =\exp\!\left[-\frac{z^2p}{2}\bigl(\mathbb E Q+\operatorname{Var}\Pi_p\bigr)\right]
+   +O_{L_0}(\sqrt p).
+\]
+By (9) and (15), replacing the variance sum by $\Var(S)$ costs $O_{L_0}(p)$.
+All bounds hold uniformly on each fixed compact interval.
+For any fixed $t\in\mathbb R$, take $z=t/\sqrt{p\Var(S)}$.
+The positive variance limit keeps these arguments in a bounded interval.
+The characteristic function of the standardized statistic tends to
+$e^{-t^2/2}$. L\'evy's continuity theorem proves the claimed convergence.
+\hfill$\square$
+
+\section{Balance and centring}
+For $k=1$ the shared-input correction becomes
+$D=\theta^2(\min(t,s)-ts)$. No step divides by $k-1$.
+If $\lambda=1/2$, then $V_I=0$ and $V_E=k$. When $a=b$ exactly,
+(3) vanishes identically. For merely asymptotic balance, (13) suffices
+without a rate on the imbalance. In particular $V(1,1/2)=1$.
+
+The exact centring matters even for equal sides. Take $k=1$, $a=b=m$,
+$n=2m$ and $p=(\log\log n)/n$ for large even $n$. Equation (2) yields
+\[
+ \sqrt p\left(\frac{2}{p}-\mathbb E S\right)
+ =\frac{2}{\sqrt p}\left[\frac{1}{m+1}+
+       \frac{m}{m+1}(1-p)^{m+1}\right]\longrightarrow+\infty.
+\]
+Indeed $(m+1)p^2=o(1)$, so $(1-p)^{m+1}\sim(\log n)^{-1/2}$.
+Although $\E S\sim2/p$, using this equivalent would shift the centre
+by more than the standard deviation. The theorem leaves bounded $np$,
+varying $k$ and limiting proportions zero or one untreated.
+
+\paragraph{Contributions.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated
+the research. Xiaojuan Luo supervised its overall direction.
+AI assisted with code, drafting and verification.
+
+\begin{thebibliography}{1}
+\bibitem{source} \'E. de Panafieu, F. Mathieu, M. Potop-Butucaru and
+S. Tixeuil. \emph{The Exact Stabilization Time of Self-Stabilizing Coloring:
+Mean, Variance, and Distribution}. 2026.
+\href{https://arxiv.org/abs/2611.17989v1}{arXiv:2611.17989v1}.
+\end{thebibliography}
+\end{document}
